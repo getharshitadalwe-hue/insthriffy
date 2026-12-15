@@ -1,0 +1,54 @@
+:root {
+  --bg: #f6f1ea; --card: #fffdf9; --ink: #2b2420; --muted: #8a7d72; --line: #e6ddd2;
+  --accent: #b5543a; --accent-ink: #fff; --sold: #6f6660; --hold: #c58b1c; --ok: #3f7d4e;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+.muted { color: var(--muted); font-size: 12px; font-weight: 400; }
+.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between;
+  padding: calc(env(safe-area-inset-top) + 10px) 14px 10px; background: rgba(246,241,234,.94);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.brand h1 { margin: 0; font: 700 22px/1 Georgia, "Times New Roman", serif; letter-spacing: -.5px; }
+.brand { display: flex; flex-direction: column; gap: 3px; }
+.pill { border: 1px solid var(--ink); background: var(--ink); color: #fff; border-radius: 99px; padding: 8px 14px;
+  font: 600 14px/1 inherit; }
+.pill span:not(:empty) { background: var(--accent); border-radius: 99px; padding: 1px 6px; margin-left: 4px; }
+.filters { padding: 6px 14px 14px; border-bottom: 1px solid var(--line); background: var(--bg); }
+.group h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .6px; margin: 12px 0 6px; display: flex; gap: 8px; align-items: baseline; }
+.link { border: 0; background: none; color: var(--accent); font-size: 12px; padding: 0; text-transform: none; letter-spacing: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 99px;
+  padding: 7px 11px; font: 500 13px/1 inherit; }
+.chip.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.chip small { opacity: .6; margin-left: 3px; }
+.check { display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); margin-top: 8px; }
+input[type=range] { width: 100%; accent-color: var(--accent); }
+.summary { padding: 10px 14px 0; font-size: 13px; color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 10px;
+  padding: 10px 10px calc(env(safe-area-inset-bottom) + 30px); }
+.card { background: var(--card); border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+.card.sold .media img { filter: grayscale(.8) opacity(.6); }
+.media { position: relative; display: block; aspect-ratio: 4/5; background: #eee5da; }
+.slides { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.slides::-webkit-scrollbar { display: none; }
+.slides img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; }
+.slides .noimg { flex: 0 0 100%; display: grid; place-items: center; color: var(--muted); font-size: 13px; }
+.badge { position: absolute; top: 8px; font: 700 10px/1 inherit; letter-spacing: .5px; padding: 5px 7px;
+  border-radius: 6px; text-transform: uppercase; color: #fff; }
+.status { left: 8px; }
+.status.available { background: var(--ok); }
+.status.sold { background: var(--sold); }
+.status.hold { background: var(--hold); }
+.new { right: 8px; background: var(--accent); }
+.kind { right: 8px; top: auto; bottom: 8px; background: rgba(0,0,0,.55); }
+.dots { position: absolute; left: 0; right: 0; bottom: 7px; text-align: center; color: #fff; font-size: 9px;
+  letter-spacing: 2px; text-shadow: 0 0 3px rgba(0,0,0,.6); pointer-events: none; }
+.info { padding: 8px 9px 9px; }
+.row1 { display: flex; justify-content: space-between; gap: 6px; font-weight: 700; }
+.size { color: var(--accent); text-align: right; font-size: 13px; }
+.row2 { font-size: 12px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+details { margin-top: 4px; font-size: 12px; }
+details summary { color: var(--muted); }
+.caption { white-space: pre-wrap; margin: 6px 0 0; max-height: 220px; overflow: auto; }
+.empty { text-align: center; color: var(--muted); padding: 40px 20px; }

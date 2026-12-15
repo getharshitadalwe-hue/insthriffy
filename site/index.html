@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>insthriffy</title>
+<meta name="theme-color" content="#f6f1ea">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="insthriffy">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>insthriffy</h1>
+    <span id="updated" class="muted"></span>
+  </div>
+  <button id="filterBtn" class="pill" aria-expanded="false">Filters <span id="filterCount"></span></button>
+</header>
+
+<section id="filters" class="filters" hidden>
+  <div class="group">
+    <h2>Status</h2>
+    <div class="chips" id="statusChips"></div>
+  </div>
+  <div class="group">
+    <h2>Size <button class="link" id="clearSizes">clear</button></h2>
+    <div class="chips" id="sizeChips"></div>
+    <label class="check"><input type="checkbox" id="includeUnsized" checked> Also show posts with no size in the caption</label>
+  </div>
+  <div class="group">
+    <h2>Category <button class="link" id="clearCats">clear</button></h2>
+    <div class="chips" id="catChips"></div>
+  </div>
+  <div class="group">
+    <h2>Store <button class="link" id="clearStores">clear</button></h2>
+    <div class="chips" id="storeChips"></div>
+  </div>
+  <div class="group">
+    <h2>Max price <span id="priceLabel" class="muted"></span></h2>
+    <input type="range" id="maxPrice" min="0" max="5000" step="100">
+  </div>
+</section>
+
+<div id="summary" class="summary"></div>
+<main id="grid" class="grid"></main>
+<p id="empty" class="empty" hidden>Nothing matches these filters yet.</p>
+
+<template id="cardTpl">
+  <article class="card">
+    <a class="media" target="_blank" rel="noopener">
+      <div class="slides"></div>
+      <span class="badge status"></span>
+      <span class="badge new" hidden>NEW</span>
+      <span class="badge kind" hidden></span>
+      <span class="dots"></span>
+    </a>
+    <div class="info">
+      <div class="row1"><span class="price"></span><span class="size"></span></div>
+      <div class="row2"><span class="store"></span> · <span class="when"></span></div>
+      <details><summary>caption</summary><p class="caption"></p></details>
+    </div>
+  </article>
+</template>
+
+<script src="app.js"></script>
+</body>
+</html>

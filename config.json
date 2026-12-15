@@ -1,0 +1,7 @@
+{
+  "_help": "Scraper settings. Cost per run is about (stores x postsPerStore x $0.0003) + $0.005. Apify's free credit is $5 a month.",
+  "apifyActor": "sones~instagram-posts-scraper-lowcost",
+  "postsPerStore": 6,
+  "lookbackDays": 3,
+  "keepDays": 45
+}

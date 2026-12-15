@@ -1,0 +1,5 @@
+# One Instagram store per line (handle or profile link). Lines starting with # are ignored.
+mta.mrphc
+kkosmos.in
+95icon
+itgirl.theory

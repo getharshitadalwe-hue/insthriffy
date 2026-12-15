@@ -1,0 +1,88 @@
+name: Update feed
+
+on:
+  schedule:
+    - cron: "30 3 * * *"   # 9:00 AM India time
+    - cron: "30 13 * * *"  # 7:00 PM India time
+  workflow_dispatch:
+    inputs:
+      scrape:
+        description: "Fetch new posts (untick to only republish the app)"
+        type: boolean
+        default: true
+  push:
+    branches: [main]
+    paths: ["site/**", "scripts/tagger.py"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  actions: write
+
+concurrency:
+  group: feed
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Load saved feed data
+        run: |
+          REMOTE="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          if git ls-remote --exit-code --heads origin data >/dev/null; then
+            git clone -q --depth 1 --branch data "$REMOTE" data
+          else
+            mkdir -p data/img && git -C data init -q -b data
+          fi
+          mkdir -p data/img
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install requests pillow
+
+      - name: Fetch and tag new posts
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.scrape)
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+        run: python scripts/scrape.py
+
+      - name: Re-tag saved posts (after tagging rules change)
+        if: github.event_name == 'push'
+        run: python scripts/retag.py
+
+      - name: Save feed data (no history kept, so the repo stays small)
+        run: |
+          cd data
+          git checkout -q --orphan fresh
+          git add -A
+          git -c user.name="feed-bot" -c user.email="feed-bot@users.noreply.github.com" commit -q -m "Feed data $(date -u +%FT%TZ)" || exit 0
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/data
+
+      - name: Build site
+        run: |
+          mkdir _site
+          cp -r site/. _site/
+          cp data/items.json _site/ 2>/dev/null || echo '{"items":[],"stores":[]}' > _site/items.json
+          cp -r data/img _site/img 2>/dev/null || mkdir -p _site/img
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+      - name: Keep the schedule switched on (GitHub pauses schedules after 60 quiet days)
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/feed.yml/enable" || true
