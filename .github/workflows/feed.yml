@@ -12,7 +12,7 @@ on:
         default: true
   push:
     branches: [main]
-    paths: ["site/**", "scripts/tagger.py"]
+    paths: ["site/**", "scripts/**", "stores.txt", "config.json", ".github/workflows/**"]
 
 permissions:
   contents: write
@@ -50,13 +50,12 @@ jobs:
       - run: pip install requests pillow
 
       - name: Fetch and tag new posts
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.scrape)
+        if: github.event_name != 'workflow_dispatch' || inputs.scrape
         env:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
         run: python scripts/scrape.py
 
-      - name: Re-tag saved posts (after tagging rules change)
-        if: github.event_name == 'push'
+      - name: Re-tag saved posts (picks up tagging rule changes)
         run: python scripts/retag.py
 
       - name: Save feed data (no history kept, so the repo stays small)
